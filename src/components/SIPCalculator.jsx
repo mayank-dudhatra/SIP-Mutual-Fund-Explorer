@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { TextField, Button, Typography, Stack, Card, CardContent, Box } from "@mui/material";
 import { formatCurrency, formatPercent } from "../lib/utils";
+import CalculateIcon from '@mui/icons-material/Calculate';
 
 export default function SIPCalculator({ code }) {
   const [amount, setAmount] = useState(5000);
@@ -36,29 +37,29 @@ export default function SIPCalculator({ code }) {
     }
   };
   
-  // Helper to determine text color for gain/loss
   const getGainLossColor = (value) => {
-    if (value > 0) return "success.main"; // Green for gain
-    if (value < 0) return "error.main";   // Red for loss
-    return "text.primary";               // Default color
+    if (value > 0) return "success.main";
+    if (value < 0) return "error.main";
+    return "text.primary";
   };
 
   return (
     <Box sx={{ maxWidth: 450, width: '100%' }}>
-      <Card elevation={5}> {/* Use elevation for a floating effect */}
+      <Card elevation={5}>
         <CardContent>
-          <Typography variant="h5" gutterBottom align="center" fontWeight="bold">
-            SIP Calculator
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2 }}>
+             <CalculateIcon sx={{ mr: 1, color: 'primary.main' }} />
+             <Typography variant="h5" fontWeight="bold">SIP Calculator</Typography>
+          </Box>
           
-          <Stack spacing={3}> {/* Increased spacing for cleaner look */}
+          <Stack spacing={3}>
             <TextField
               label="SIP Amount"
               type="number"
               value={amount}
               onChange={(e) => setAmount(parseInt(e.target.value))}
               fullWidth
-              variant="outlined" 
+              variant="outlined"
             />
             <TextField
               label="From"
@@ -66,7 +67,7 @@ export default function SIPCalculator({ code }) {
               value={from}
               onChange={(e) => setFrom(e.target.value)}
               fullWidth
-              InputLabelProps={{ shrink: true }} // Ensures label is always above date
+              InputLabelProps={{ shrink: true }}
             />
             <TextField
               label="To"
@@ -74,7 +75,7 @@ export default function SIPCalculator({ code }) {
               value={to}
               onChange={(e) => setTo(e.target.value)}
               fullWidth
-              InputLabelProps={{ shrink: true }} // Ensures label is always above date
+              InputLabelProps={{ shrink: true }}
             />
 
             <Button variant="contained" size="large" onClick={handleCalculate} sx={{ py: 1.5 }}>
@@ -91,26 +92,18 @@ export default function SIPCalculator({ code }) {
           {result && (
             <Stack spacing={1} sx={{ mt: 3, p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 1 }}>
               <Typography variant="subtitle1" fontWeight="bold">Investment Summary</Typography>
-              
-              {/* Output Fields using inline Typography for alignment */}
               <Typography variant="body2">Total Invested: <Typography component="span" fontWeight="bold" sx={{ float: 'right' }}>{formatCurrency(result.totalInvested)}</Typography></Typography>
               <Typography variant="body2">Current Value: <Typography component="span" fontWeight="bold" sx={{ float: 'right' }}>{formatCurrency(result.currentValue)}</Typography></Typography>
               <Typography variant="body2">Total Units: <Typography component="span" fontWeight="bold" sx={{ float: 'right' }}>{result.totalUnits.toFixed(3)}</Typography></Typography>
-              
-              {/* Gain/Loss with conditional color */}
               <Typography variant="body2" color={getGainLossColor(result.gainLoss)}>
                   Gain/Loss: <Typography component="span" fontWeight="bold" sx={{ float: 'right' }} color="inherit">{formatCurrency(result.gainLoss)}</Typography>
               </Typography>
-              
-              {/* Returns with conditional color */}
               <Typography variant="body2" color={getGainLossColor(result.absoluteReturn)}>
                   Absolute Return: <Typography component="span" fontWeight="bold" sx={{ float: 'right' }} color="inherit">{formatPercent(result.absoluteReturn)}</Typography>
               </Typography>
               <Typography variant="body2" color={getGainLossColor(result.annualizedReturn)}>
                   Annualized Return: <Typography component="span" fontWeight="bold" sx={{ float: 'right' }} color="inherit">{formatPercent(result.annualizedReturn)}</Typography>
               </Typography>
-              
-              {/* Period & NAV metadata in smaller caption text */}
               <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 1, mt: 1 }}>
                   <Typography variant="caption" display="block">Period: {result.periodDays} days ({result.periodYears.toFixed(2)} years)</Typography>
                   <Typography variant="caption" display="block">End NAV: {formatCurrency(result.endNAVValue)} (as of {result.endNAVDate})</Typography>
