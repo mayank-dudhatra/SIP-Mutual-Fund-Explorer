@@ -1,7 +1,6 @@
-"use client"
+"use client";
 
 import "./globals.css";
-import { Inter } from "next/font/google";
 import {
   CssBaseline,
   AppBar,
@@ -9,49 +8,92 @@ import {
   Typography,
   Button,
   Box,
+  ThemeProvider,
+  createTheme,
+  IconButton,
+  Tooltip,
 } from "@mui/material";
 import Link from "next/link";
+import { Inter } from "next/font/google";
+import Brightness4Icon from "@mui/icons-material/Brightness4";
+import Brightness7Icon from "@mui/icons-material/Brightness7";
+import { useState, useMemo } from "react";
+import AutoGraphIcon from '@mui/icons-material/AutoGraph';
 
 const inter = Inter({ subsets: ["latin"] });
 
-// metadata is ignored in .js layout, remove it or migrate to TS
-// export const metadata = {
-//   title: "Mutual Fund Explorer",
-//   description: "Mutual Fund Explorer with SIP Calculator",
-// };
-
 export default function RootLayout({ children }) {
+  const [mode, setMode] = useState("dark"); // Default to dark mode
+
+  const theme = useMemo(
+    () =>
+      createTheme({
+        palette: {
+          mode,
+          primary: {
+            main: '#4FC3F7', // Light Blue 400
+          },
+          secondary: {
+            main: '#FFB74D', // Amber 300
+          },
+          background: {
+            default: mode === 'dark' ? '#121212' : '#f5f5f5',
+            paper: mode === 'dark' ? '#1d1d1d' : '#ffffff',
+          },
+        },
+        typography: {
+          fontFamily: inter.style.fontFamily,
+        },
+        components: {
+          MuiButton: {
+            styleOverrides: {
+              root: {
+                borderRadius: 999, // Pill-shaped buttons
+              },
+            },
+          },
+        },
+      }),
+    [mode]
+  );
+
+  const toggleColorMode = () => {
+    setMode((prevMode) => (prevMode === "dark" ? "light" : "dark"));
+  };
+
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <CssBaseline />
-
-        {/* Navigation Panel */}
-        <AppBar position="static">
-          <Toolbar>
-            <Typography variant="h6" sx={{ flexGrow: 1 }}>
-              Mutual Fund Explorer
-            </Typography>
-
-            <Box sx={{ display: "flex", gap: 2 }}>
-              <Button color="inherit" component={Link} href="/funds">
-                Funds
-              </Button>
-
-              {/* Example: You can add more routes */}
-              <Button color="inherit" component={Link} href="/scheme/118834">
-                Sample Scheme
-              </Button>
-
-              <Button color="inherit" component={Link} href="/">
-                Home
-              </Button>
-            </Box>
-          </Toolbar>
-        </AppBar>
-
-        {/* Page content */}
-        <main>{children}</main>
+      <head>
+        <title>Mutual Fund Explorer</title>
+        <meta name="description" content="Mutual Fund Explorer with SIP Calculator" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </head>
+      <body>
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <AppBar position="sticky" color="default" elevation={1}>
+            <Toolbar>
+              <AutoGraphIcon sx={{ mr: 2, color: theme.palette.primary.main }} />
+              <Typography variant="h6" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+                Mutual Fund Explorer
+              </Typography>
+              <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
+                <Button color="inherit" component={Link} href="/">
+                  Home
+                </Button>
+                <Button color="inherit" component={Link} href="/funds">
+                  Funds
+                </Button>
+                <Tooltip title={mode === "dark" ? "Light Mode" : "Dark Mode"}>
+                  <IconButton onClick={toggleColorMode} color="inherit">
+                    {mode === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
+                  </IconButton>
+                </Tooltip>
+              </Box>
+            </Toolbar>
+          </AppBar>
+          <main>{children}</main>
+        </ThemeProvider>
       </body>
     </html>
   );
