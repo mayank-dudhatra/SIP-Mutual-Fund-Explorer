@@ -11,6 +11,10 @@ export function formatDate(date) {
 
 // ✅ Format currency (Indian Rupees style)
 export function formatCurrency(value, currency = "INR") {
+  // Check for null, undefined, NaN, Infinity
+  if (value == null || !isFinite(value)) {
+    return "₹0.00"; 
+  }
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency,
@@ -20,6 +24,10 @@ export function formatCurrency(value, currency = "INR") {
 
 // ✅ Convert a number to percentage with 2 decimals
 export function formatPercent(value) {
+  // Check for null, undefined, NaN, Infinity
+  if (value == null || !isFinite(value)) {
+    return "-"; 
+  }
   return `${value.toFixed(2)}%`;
 }
 

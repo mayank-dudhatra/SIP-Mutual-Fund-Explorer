@@ -1,3 +1,4 @@
+// src/app/scheme/[code]/page.jsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -16,7 +17,7 @@ import SIPCalculator from "../../../components/SIPCalculator";
 
 export default function SchemeDetailPage() {
   const { code } = useParams();
-  const [scheme, setScheme] = useState(null); // ✅ removed TypeScript "any | null"
+  const [scheme, setScheme] = useState(null); 
 
   useEffect(() => {
     if (code) {
@@ -64,14 +65,9 @@ export default function SchemeDetailPage() {
           </Card>
         </Grid>
 
-        {/* SIP Calculator */}
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6">SIP Calculator</Typography>
-              <SIPCalculator code={meta.schemeCode} />
-            </CardContent>
-          </Card>
+        {/* SIP Calculator - Centered */}
+        <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'center' }}>
+          <SIPCalculator code={meta.schemeCode} />
         </Grid>
       </Grid>
     </Container>
