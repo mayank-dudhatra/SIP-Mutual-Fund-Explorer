@@ -1,5 +1,7 @@
 "use client";
 
+"use client";
+
 import { useEffect, useState } from "react";
 import {
   Container,
@@ -8,11 +10,14 @@ import {
   CircularProgress,
   TextField,
   Pagination,
+  Box,
+  InputAdornment,
 } from "@mui/material";
 import FundCard from "../../components/FundCard";
+import SearchIcon from "@mui/icons-material/Search";
 
 export default function FundsPage() {
-  const [funds, setFunds] = useState([]); // no Scheme[]
+  const [funds, setFunds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -45,26 +50,38 @@ export default function FundsPage() {
   );
 
   return (
-    <Container sx={{ mt: 4 }}>
-      <Typography variant="h4" gutterBottom>
-        Mutual Fund Explorer
+    <Container maxWidth="xl" sx={{ mt: 4, mb: 4 }}>
+      <Typography variant="h4" gutterBottom align="center" fontWeight="bold">
+        Explore Mutual Funds
+      </Typography>
+      <Typography variant="subtitle1" gutterBottom align="center" color="text.secondary" mb={4}>
+        Search and discover various mutual fund schemes.
       </Typography>
 
-      {/* Search Bar */}
-      <TextField
-        label="Search Funds"
-        variant="outlined"
-        fullWidth
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        sx={{ mb: 4 }}
-      />
+      <Box sx={{ maxWidth: 600, mx: 'auto', mb: 4 }}>
+        <TextField
+          label="Search Funds"
+          variant="outlined"
+          fullWidth
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+          }}
+        />
+      </Box>
 
       {loading ? (
-        <CircularProgress />
+        <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
+          <CircularProgress />
+        </Box>
       ) : (
         <>
-          <Grid container spacing={2}>
+          <Grid container spacing={3}>
             {filteredFunds.map((fund) => (
               <Grid item xs={12} sm={6} md={4} lg={3} key={fund.schemeCode}>
                 <FundCard fund={fund} />
@@ -72,13 +89,15 @@ export default function FundsPage() {
             ))}
           </Grid>
 
-          {/* Pagination */}
-          <Pagination
-            count={totalPages}
-            page={page}
-            onChange={(_, value) => setPage(value)}
-            sx={{ mt: 4 }}
-          />
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+            <Pagination
+              count={totalPages}
+              page={page}
+              onChange={(_, value) => setPage(value)}
+              color="primary"
+              size="large"
+            />
+          </Box>
         </>
       )}
     </Container>
